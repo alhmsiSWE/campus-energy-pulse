@@ -1,0 +1,26 @@
+[
+  {
+    "batch_id": "test_batch_01",
+    "file": "batches/test_batch_01.jsonl",
+    "available_at": "2026-06-07T08:05:00Z",
+    "kind": "test"
+  },
+  {
+    "batch_id": "test_batch_02",
+    "file": "batches/test_batch_02.jsonl",
+    "available_at": "2026-06-07T08:20:00Z",
+    "kind": "test"
+  },
+  {
+    "batch_id": "test_batch_03",
+    "file": "batches/test_batch_03.jsonl",
+    "available_at": "2026-06-07T08:35:00Z",
+    "kind": "test"
+  },
+  {
+    "batch_id": "test_batch_04",
+    "file": "batches/test_batch_04.jsonl",
+    "available_at": "2026-06-08T06:00:00Z",
+    "kind": "test"
+  }
+]

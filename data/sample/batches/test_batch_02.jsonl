@@ -1,0 +1,3 @@
+{"event_id": "T1-0700-r1", "meter_id": "T1", "interval_start": "2026-06-07T07:00:00Z", "received_at": "2026-06-07T07:16:00Z", "kwh": 10.0, "revision": 1}
+{"event_id": "T1-0730-r1", "meter_id": "T1", "interval_start": "2026-06-07T07:30:00Z", "received_at": "2026-06-07T07:46:00Z", "kwh": -4.0, "revision": 1}
+{"event_id": "T2-0715-r1-b", "meter_id": "T2", "interval_start": "2026-06-07T07:15:00Z", "received_at": "2026-06-07T07:32:00Z", "kwh": 99.0, "revision": 1}

@@ -1,0 +1,14 @@
+{
+  "name": "sample",
+  "timezone": "Asia/Riyadh",
+  "period_start_local": "2026-06-07",
+  "days": 2,
+  "interval_minutes": 15,
+  "prediction_times": [
+    "2026-06-07T08:10:00Z",
+    "2026-06-07T08:25:00Z",
+    "2026-06-07T08:40:00Z",
+    "2026-06-08T06:10:00Z"
+  ],
+  "description": "Small test set with known results (the guide's four-interval example plus an unaffected building)."
+}

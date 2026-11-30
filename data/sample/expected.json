@@ -1,0 +1,74 @@
+{
+  "example_window": {
+    "meter_id": "T1",
+    "window_start": "2026-06-07T07:00:00Z",
+    "intervals": 4,
+    "after_test_batch_02": {
+      "total_kwh": "22.000",
+      "coverage_pct": "50.00",
+      "spike_intervals": 0,
+      "quarantined": 1
+    },
+    "final": {
+      "total_kwh": "50.000",
+      "coverage_pct": "75.00",
+      "spike_intervals": 1,
+      "quarantined": 1
+    }
+  },
+  "final_gold": [
+    {
+      "building_id": "TB1",
+      "local_date": "2026-06-07",
+      "accepted_intervals": 3,
+      "total_kwh": "50.000",
+      "spike_intervals": 1,
+      "coverage_pct": "3.13",
+      "completeness": "PARTIAL"
+    },
+    {
+      "building_id": "TB1",
+      "local_date": "2026-06-08",
+      "accepted_intervals": 0,
+      "total_kwh": null,
+      "spike_intervals": 0,
+      "coverage_pct": "0.00",
+      "completeness": "NO_DATA"
+    },
+    {
+      "building_id": "TB2",
+      "local_date": "2026-06-07",
+      "accepted_intervals": 4,
+      "total_kwh": "35.000",
+      "spike_intervals": 0,
+      "coverage_pct": "4.17",
+      "completeness": "PARTIAL"
+    },
+    {
+      "building_id": "TB2",
+      "local_date": "2026-06-08",
+      "accepted_intervals": 0,
+      "total_kwh": null,
+      "spike_intervals": 0,
+      "coverage_pct": "0.00",
+      "completeness": "NO_DATA"
+    }
+  ],
+  "batch_outcomes": {
+    "test_batch_01": {
+      "NEW_READING": 6
+    },
+    "test_batch_02": {
+      "DUPLICATE_EVENT": 1,
+      "QUARANTINED": 1,
+      "CONFLICT": 1
+    },
+    "test_batch_03": {
+      "CORRECTED_READING": 1
+    },
+    "test_batch_04": {
+      "NEW_READING": 1,
+      "DUPLICATE_READING": 1
+    }
+  }
+}
