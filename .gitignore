@@ -1,0 +1,18 @@
+# Temporary run outputs (Delta tables, checkpoints) — regenerate with the notebook
+outputs/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Demo data is regenerated from the fixed seed; only the small test set is committed
+data/demo/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Never commit secrets
+.env
+*.token

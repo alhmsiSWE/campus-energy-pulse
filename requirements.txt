@@ -1,0 +1,9 @@
+# Engine (pinned; the same versions used in the SDA-DSC-214 course labs)
+pyspark==3.5.8
+delta-spark==3.3.3
+# Tests
+pytest==8.3.4
+# Chart (Colab already ships a compatible version; the exact installed
+# version of every package is recorded in evidence/run_manifest.json)
+matplotlib>=3.8,<4
+# Runtime: Python 3.10-3.12 (Colab runtime 2026.07 = Python 3.12) and Java 17.
