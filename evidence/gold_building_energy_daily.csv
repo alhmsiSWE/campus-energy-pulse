@@ -1,0 +1,22 @@
+building_id,building_name,local_date,total_kwh,spike_intervals,high_kwh_threshold,accepted_intervals,expected_intervals,missing_intervals,coverage_pct,completeness,total_is_partial,last_updated_batch
+B01,Engineering Hall,2026-06-07,1392.520,0,30.000,96,96,0,100.000,COMPLETE,false,demo_batch_008
+B01,Engineering Hall,2026-06-08,1220.650,0,30.000,88,96,8,91.670,PARTIAL,true,demo_batch_016
+B01,Engineering Hall,2026-06-09,1386.220,1,30.000,95,96,1,98.960,PARTIAL,true,demo_corrections_001
+B01,Engineering Hall,2026-06-10,1423.780,3,30.000,96,96,0,100.000,COMPLETE,false,demo_batch_032
+B01,Engineering Hall,2026-06-11,1403.560,0,30.000,96,96,0,100.000,COMPLETE,false,demo_batch_040
+B01,Engineering Hall,2026-06-12,574.070,0,30.000,96,96,0,100.000,COMPLETE,false,demo_batch_048
+B01,Engineering Hall,2026-06-13,572.810,0,30.000,96,96,0,100.000,COMPLETE,false,demo_batch_056
+B02,Central Library,2026-06-07,1107.610,1,25.000,96,96,0,100.000,COMPLETE,false,demo_batch_008
+B02,Central Library,2026-06-08,1092.570,0,25.000,96,96,0,100.000,COMPLETE,false,demo_late_001
+B02,Central Library,2026-06-09,1098.790,0,25.000,96,96,0,100.000,COMPLETE,false,demo_batch_024
+B02,Central Library,2026-06-10,1102.390,0,25.000,96,96,0,100.000,COMPLETE,false,demo_batch_032
+B02,Central Library,2026-06-11,1091.490,0,25.000,96,96,0,100.000,COMPLETE,false,demo_batch_040
+B02,Central Library,2026-06-12,433.330,0,25.000,96,96,0,100.000,COMPLETE,false,demo_batch_048
+B02,Central Library,2026-06-13,,0,25.000,0,96,96,0.000,NO_DATA,true,initial
+B03,Sports Center,2026-06-07,1077.600,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_008
+B03,Sports Center,2026-06-08,1067.810,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_016
+B03,Sports Center,2026-06-09,1070.840,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_024
+B03,Sports Center,2026-06-10,1075.840,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_032
+B03,Sports Center,2026-06-11,1091.700,2,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_040
+B03,Sports Center,2026-06-12,0.000,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_048
+B03,Sports Center,2026-06-13,1066.570,0,40.000,96,96,0,100.000,COMPLETE,false,demo_batch_056

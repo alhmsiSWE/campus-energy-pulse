@@ -1,0 +1,10 @@
+{
+  "gold_rows": 21,
+  "gold_identical": true,
+  "feature_rows": 168,
+  "features_identical": true,
+  "batch_reports_identical": true,
+  "batches_with_different_counts": [],
+  "gold_differences": [],
+  "feature_differences": []
+}

@@ -1,0 +1,66 @@
+{
+  "1_gold_indicator": {
+    "building_id": "B01",
+    "building_name": "Engineering Hall",
+    "local_date": "2026-06-09",
+    "total_kwh": "1386.220",
+    "spike_intervals": 1,
+    "accepted_intervals": 95,
+    "coverage_pct": "98.960",
+    "completeness": "PARTIAL",
+    "high_kwh_threshold": "30.000",
+    "last_updated_batch": "demo_corrections_001"
+  },
+  "2_silver_readings_that_day": {
+    "rows": 95,
+    "sum_kwh": "1386.220",
+    "spike_intervals": [
+      "2026-06-09T07:00:00Z"
+    ]
+  },
+  "3_traced_reading_current": {
+    "meter_id": "M01",
+    "interval_start": "2026-06-09T07:00:00Z",
+    "revision": 2,
+    "kwh": "31.400",
+    "event_id": "M01-202606090700-r2",
+    "batch_id": "demo_corrections_001",
+    "available_at": "2026-06-11T09:20:00Z"
+  },
+  "4_revision_history": [
+    {
+      "revision": 1,
+      "kwh": "21.690",
+      "event_id": "M01-202606090700-r1",
+      "batch_id": "demo_batch_020",
+      "available_at": "2026-06-09T09:05:00Z",
+      "is_late": false
+    },
+    {
+      "revision": 2,
+      "kwh": "31.400",
+      "event_id": "M01-202606090700-r2",
+      "batch_id": "demo_corrections_001",
+      "available_at": "2026-06-11T09:20:00Z",
+      "is_late": true
+    }
+  ],
+  "5_bronze_rows": [
+    {
+      "batch_id": "demo_batch_020",
+      "source_file": "batches/demo_batch_020.jsonl",
+      "line_number": 13,
+      "available_at": "2026-06-09T09:05:00Z",
+      "file_sha256": "93859c62b9af550bae5f7a73831ac5d50997ee8d3b59007c98224e623e0763e6",
+      "raw_json": "{\"event_id\": \"M01-202606090700-r1\", \"meter_id\": \"M01\", \"interval_start\": \"2026-06-09T07:00:00Z\", \"received_at\": \"2026-06-09T07:19:00Z\", \"kwh\": 21.69, \"revision\": 1}"
+    },
+    {
+      "batch_id": "demo_corrections_001",
+      "source_file": "batches/demo_corrections_001.jsonl",
+      "line_number": 1,
+      "available_at": "2026-06-11T09:20:00Z",
+      "file_sha256": "c9f112c24d79cf69887c3d746cd4a0f05f8b9b37b9ff14193eee117f1e45bbe3",
+      "raw_json": "{\"event_id\": \"M01-202606090700-r2\", \"meter_id\": \"M01\", \"interval_start\": \"2026-06-09T07:00:00Z\", \"received_at\": \"2026-06-11T09:15:00Z\", \"kwh\": 31.4, \"revision\": 2}"
+    }
+  ]
+}

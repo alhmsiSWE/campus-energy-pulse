@@ -1,0 +1,100 @@
+{
+  "batch_id": "demo_corrections_001",
+  "silver_current_version_before": 37,
+  "silver_current_version_after": 38,
+  "gold_version_before": 38,
+  "gold_version_after": 39,
+  "readings_before": {
+    "M01 2026-06-09T07:00:00Z": {
+      "revision": 1,
+      "kwh": "21.690",
+      "batch_id": "demo_batch_020"
+    },
+    "M01 2026-06-09T07:15:00Z": {
+      "revision": 1,
+      "kwh": "23.700",
+      "batch_id": "demo_batch_020"
+    },
+    "M03 2026-06-10T23:00:00Z": {
+      "revision": 1,
+      "kwh": "3.570",
+      "batch_id": "demo_batch_033"
+    }
+  },
+  "readings_after": {
+    "M01 2026-06-09T07:00:00Z": {
+      "revision": 2,
+      "kwh": "31.400",
+      "batch_id": "demo_corrections_001"
+    },
+    "M01 2026-06-09T07:15:00Z": {
+      "revision": 2,
+      "kwh": "21.700",
+      "batch_id": "demo_corrections_001"
+    },
+    "M03 2026-06-10T23:00:00Z": {
+      "revision": 3,
+      "kwh": "4.670",
+      "batch_id": "demo_corrections_001"
+    }
+  },
+  "gold_rows_changed": {
+    "B01 2026-06-09": {
+      "before": {
+        "total_kwh": "1378.510",
+        "spike_intervals": 0,
+        "accepted_intervals": 95,
+        "completeness": "PARTIAL"
+      },
+      "after": {
+        "total_kwh": "1386.220",
+        "spike_intervals": 1,
+        "accepted_intervals": 95,
+        "completeness": "PARTIAL"
+      }
+    },
+    "B03 2026-06-11": {
+      "before": {
+        "total_kwh": "172.010",
+        "spike_intervals": 0,
+        "accepted_intervals": 48,
+        "completeness": "PARTIAL"
+      },
+      "after": {
+        "total_kwh": "173.110",
+        "spike_intervals": 0,
+        "accepted_intervals": 48,
+        "completeness": "PARTIAL"
+      }
+    }
+  },
+  "gold_rows_unchanged": 19,
+  "batch_report": {
+    "affected_building_days": [
+      "B01|2026-06-09",
+      "B03|2026-06-11"
+    ],
+    "available_at": "2026-06-11T09:20:00Z",
+    "batch_id": "demo_corrections_001",
+    "bronze_rows_after": 1336,
+    "conflicts_logged": 0,
+    "corrected_readings": 3,
+    "current_version": 38,
+    "duplicate_events": 0,
+    "duplicate_readings": 1,
+    "events_received": 6,
+    "gold_version": 39,
+    "kind": "correction",
+    "late_readings": 3,
+    "new_readings": 0,
+    "outcomes_add_up": true,
+    "quarantine_reasons": {
+      "NEGATIVE_KWH": 1
+    },
+    "rejected_quarantined": 1,
+    "seconds": 12.46,
+    "source_file": "batches/demo_corrections_001.jsonl",
+    "stale_revisions_ignored": 1,
+    "status": "COMPLETED"
+  }
+}

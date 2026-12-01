@@ -1,0 +1,420 @@
+{
+  "passed": true,
+  "dataset": "data/sample",
+  "tests": [
+    {
+      "test": "Reference example (guide, four-interval window, threshold 20 kWh)",
+      "requirement": "Before correction and late reading: 22 kWh, 50 %. Final: 50 kWh, 75 %, 1 spike, 1 quarantined.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "total after test_batch_02 (kWh)",
+          "expected": "22.000",
+          "observed": "22.000",
+          "passed": true
+        },
+        {
+          "check": "coverage after test_batch_02 (%)",
+          "expected": "50.000",
+          "observed": "50.000",
+          "passed": true
+        },
+        {
+          "check": "final total (kWh)",
+          "expected": "50.000",
+          "observed": "50.000",
+          "passed": true
+        },
+        {
+          "check": "final coverage (%)",
+          "expected": "75.000",
+          "observed": "75.000",
+          "passed": true
+        },
+        {
+          "check": "final spike intervals (> 20 kWh)",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        },
+        {
+          "check": "quarantined records",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Replay the same batch",
+      "requirement": "No new logical readings; total consumption and spike intervals do not change.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "same batch id (test_batch_01) again -> status",
+          "expected": "SKIPPED_ALREADY_COMPLETED",
+          "observed": "SKIPPED_ALREADY_COMPLETED",
+          "passed": true
+        },
+        {
+          "check": "same file under a new batch id -> duplicate events",
+          "expected": "6",
+          "observed": "6",
+          "passed": true
+        },
+        {
+          "check": "new or corrected readings from the replay",
+          "expected": "0",
+          "observed": "0",
+          "passed": true
+        },
+        {
+          "check": "logical readings in Silver",
+          "expected": "7",
+          "observed": "7",
+          "passed": true
+        },
+        {
+          "check": "window total (kWh)",
+          "expected": "50.000",
+          "observed": "50.000",
+          "passed": true
+        },
+        {
+          "check": "window spike intervals",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        },
+        {
+          "check": "Silver current table unchanged (content hash)",
+          "expected": "edcffa462b837571ffb8f3fbd764ca057fef5b2bb494b004d78f0199346cebe7",
+          "observed": "edcffa462b837571ffb8f3fbd764ca057fef5b2bb494b004d78f0199346cebe7",
+          "passed": true
+        },
+        {
+          "check": "Bronze keeps the redelivered receipts (rows added)",
+          "expected": "6",
+          "observed": "6",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Resume a run",
+      "requirement": "Stop after a completed batch, resume from the checkpoint; results match a full run.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "third batch stopped half-way (simulated crash)",
+          "expected": "true",
+          "observed": "true",
+          "passed": true
+        },
+        {
+          "check": "checkpoint after the crash",
+          "expected": [
+            "test_batch_01",
+            "test_batch_02"
+          ],
+          "observed": [
+            "test_batch_01",
+            "test_batch_02"
+          ],
+          "passed": true
+        },
+        {
+          "check": "statuses on resume",
+          "expected": [
+            "SKIPPED_ALREADY_COMPLETED",
+            "SKIPPED_ALREADY_COMPLETED",
+            "COMPLETED_AFTER_RESUME",
+            "COMPLETED"
+          ],
+          "observed": [
+            "SKIPPED_ALREADY_COMPLETED",
+            "SKIPPED_ALREADY_COMPLETED",
+            "COMPLETED_AFTER_RESUME",
+            "COMPLETED"
+          ],
+          "passed": true
+        },
+        {
+          "check": "current identical to the full run",
+          "expected": "edcffa462b837571ffb8f3fbd764ca057fef5b2bb494b004d78f0199346cebe7",
+          "observed": "edcffa462b837571ffb8f3fbd764ca057fef5b2bb494b004d78f0199346cebe7",
+          "passed": true
+        },
+        {
+          "check": "revisions identical to the full run",
+          "expected": "21b6f40df025db34d59390fd30e496885d380df90b43096f87f049352856d3ce",
+          "observed": "21b6f40df025db34d59390fd30e496885d380df90b43096f87f049352856d3ce",
+          "passed": true
+        },
+        {
+          "check": "ledger identical to the full run",
+          "expected": "ed6bb1c66d636532406618fd270f3dabc8ab19018d898a1d9f951c77ab938401",
+          "observed": "ed6bb1c66d636532406618fd270f3dabc8ab19018d898a1d9f951c77ab938401",
+          "passed": true
+        },
+        {
+          "check": "quarantine identical to the full run",
+          "expected": "620de5318f2a37b003c9a7e367d51cf720ac2843498313d98d7565e694929ab4",
+          "observed": "620de5318f2a37b003c9a7e367d51cf720ac2843498313d98d7565e694929ab4",
+          "passed": true
+        },
+        {
+          "check": "conflicts identical to the full run",
+          "expected": "61e97f3d69baabe646b2583f7f52082e24d7cab4c107fd82a583f09532b63fda",
+          "observed": "61e97f3d69baabe646b2583f7f52082e24d7cab4c107fd82a583f09532b63fda",
+          "passed": true
+        },
+        {
+          "check": "gold identical to the full run",
+          "expected": "c99afe0f204e85dd0b3881f2c8ab70910e549ea0e192375d1cc4bd20325fbdf5",
+          "observed": "c99afe0f204e85dd0b3881f2c8ab70910e549ea0e192375d1cc4bd20325fbdf5",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Correct a reading",
+      "requirement": "The targeted key and its indicator change, an unaffected building does not; an older revision does not bring back the old value.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "T1 07:15Z at Delta version 1 (revision, kWh)",
+          "expected": "(1, '12.000')",
+          "observed": "(1, '12.000')",
+          "passed": true
+        },
+        {
+          "check": "T1 07:15Z at Delta version 2 (revision, kWh)",
+          "expected": "(2, '16.000')",
+          "observed": "(2, '16.000')",
+          "passed": true
+        },
+        {
+          "check": "TB1 2026-06-07 total before -> after (kWh)",
+          "expected": "('22.000', '26.000')",
+          "observed": "('22.000', '26.000')",
+          "passed": true
+        },
+        {
+          "check": "TB2 2026-06-07 (unaffected building) unchanged",
+          "expected": [
+            "('TB2', '2026-06-07', '4', '35.000', '0', '4.170', 'PARTIAL')"
+          ],
+          "observed": [
+            "('TB2', '2026-06-07', '4', '35.000', '0', '4.170', 'PARTIAL')"
+          ],
+          "passed": true
+        },
+        {
+          "check": "older revision 1 resent later -> outcome",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        },
+        {
+          "check": "final value of T1 07:15Z (revision, kWh)",
+          "expected": "(2, '16.000')",
+          "observed": "(2, '16.000')",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Late arrival",
+      "requirement": "Coverage of the original interval improves; the reading is not counted on its arrival day when that day is different.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "late reading's interval local date",
+          "expected": "2026-06-07",
+          "observed": "2026-06-07",
+          "passed": true
+        },
+        {
+          "check": "late batch arrival local date",
+          "expected": "2026-06-08",
+          "observed": "2026-06-08",
+          "passed": true
+        },
+        {
+          "check": "TB1 2026-06-07 accepted intervals before -> after",
+          "expected": "(2, 3)",
+          "observed": "(2, 3)",
+          "passed": true
+        },
+        {
+          "check": "TB1 2026-06-07 coverage % before -> after",
+          "expected": "('2.080', '3.130')",
+          "observed": "('2.080', '3.130')",
+          "passed": true
+        },
+        {
+          "check": "window coverage % before -> after",
+          "expected": "('50.000', '75.000')",
+          "observed": "('50.000', '75.000')",
+          "passed": true
+        },
+        {
+          "check": "TB1 2026-06-08 (arrival day) accepted intervals",
+          "expected": "0",
+          "observed": "0",
+          "passed": true
+        },
+        {
+          "check": "late readings in the batch report",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Invalid record",
+      "requirement": "Appears in quarantine with a specific reason; counted in neither the total nor the coverage.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "quarantine rows",
+          "expected": "1",
+          "observed": "1",
+          "passed": true
+        },
+        {
+          "check": "reason",
+          "expected": "NEGATIVE_KWH",
+          "observed": "NEGATIVE_KWH",
+          "passed": true
+        },
+        {
+          "check": "batch_id",
+          "expected": "test_batch_02",
+          "observed": "test_batch_02",
+          "passed": true
+        },
+        {
+          "check": "raw value kept",
+          "expected": "-4.0",
+          "observed": "-4.0",
+          "passed": true
+        },
+        {
+          "check": "invalid key absent from Silver current",
+          "expected": null,
+          "observed": null,
+          "passed": true
+        },
+        {
+          "check": "window total excludes it (kWh)",
+          "expected": "50.000",
+          "observed": "50.000",
+          "passed": true
+        },
+        {
+          "check": "window accepted intervals exclude it",
+          "expected": "3",
+          "observed": "3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "No future leakage",
+      "requirement": "Recompute a historical feature row after a correction and a late reading: with the same prediction time the row stays the same.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "rows for prediction times before 2026-06-07T08:35:00Z",
+          "expected": "4",
+          "observed": "4",
+          "passed": true
+        },
+        {
+          "check": "identical after the correction and the late reading",
+          "expected": [
+            "('T1', 'TB1', '2026-06-07T08:10:00Z', '2026-06-07T07:15:00Z', '12.000', '40', '11.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:25:00Z', '2026-06-07T07:15:00Z', '12.000', '55', '12.000', '1', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:10:00Z', '2026-06-07T07:45:00Z', '7.000', '10', '8.750', '4', 'true', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:25:00Z', '2026-06-07T07:45:00Z', '7.000', '25', '9.000', '3', 'false', 'true', '11', 'Sunday')"
+          ],
+          "observed": [
+            "('T1', 'TB1', '2026-06-07T08:10:00Z', '2026-06-07T07:15:00Z', '12.000', '40', '11.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:25:00Z', '2026-06-07T07:15:00Z', '12.000', '55', '12.000', '1', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:10:00Z', '2026-06-07T07:45:00Z', '7.000', '10', '8.750', '4', 'true', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:25:00Z', '2026-06-07T07:45:00Z', '7.000', '25', '9.000', '3', 'false', 'true', '11', 'Sunday')"
+          ],
+          "passed": true
+        },
+        {
+          "check": "T1 @ 08:25Z still sees revision 1 (12 kWh)",
+          "expected": "12.000",
+          "observed": "12.000",
+          "passed": true
+        },
+        {
+          "check": "T1 @ 08:40Z sees revision 2 (16 kWh)",
+          "expected": "16.000",
+          "observed": "16.000",
+          "passed": true
+        },
+        {
+          "check": "T1 @ 08:10Z window does not include the late 24 kWh",
+          "expected": "2",
+          "observed": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "Spark matches the Python reference (test set)",
+      "requirement": "Gold and features are identical.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "Gold rows",
+          "expected": [
+            "('TB1', '2026-06-07', '3', '50.000', '1', '3.130', 'PARTIAL')",
+            "('TB1', '2026-06-08', '0', 'null', '0', '0.000', 'NO_DATA')",
+            "('TB2', '2026-06-07', '4', '35.000', '0', '4.170', 'PARTIAL')",
+            "('TB2', '2026-06-08', '0', 'null', '0', '0.000', 'NO_DATA')"
+          ],
+          "observed": [
+            "('TB1', '2026-06-07', '3', '50.000', '1', '3.130', 'PARTIAL')",
+            "('TB1', '2026-06-08', '0', 'null', '0', '0.000', 'NO_DATA')",
+            "('TB2', '2026-06-07', '4', '35.000', '0', '4.170', 'PARTIAL')",
+            "('TB2', '2026-06-08', '0', 'null', '0', '0.000', 'NO_DATA')"
+          ],
+          "passed": true
+        },
+        {
+          "check": "feature rows",
+          "expected": [
+            "('T1', 'TB1', '2026-06-07T08:10:00Z', '2026-06-07T07:15:00Z', '12.000', '40', '11.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:25:00Z', '2026-06-07T07:15:00Z', '12.000', '55', '12.000', '1', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:40:00Z', '2026-06-07T07:15:00Z', '16.000', '70', 'null', '0', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-08T06:10:00Z', '2026-06-07T07:45:00Z', '24.000', '1330', 'null', '0', 'false', 'true', '9', 'Monday')",
+            "('T2', 'TB2', '2026-06-07T08:10:00Z', '2026-06-07T07:45:00Z', '7.000', '10', '8.750', '4', 'true', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:25:00Z', '2026-06-07T07:45:00Z', '7.000', '25', '9.000', '3', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:40:00Z', '2026-06-07T07:45:00Z', '7.000', '40', '9.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-08T06:10:00Z', '2026-06-07T07:45:00Z', '7.000', '1330', 'null', '0', 'false', 'true', '9', 'Monday')"
+          ],
+          "observed": [
+            "('T1', 'TB1', '2026-06-07T08:10:00Z', '2026-06-07T07:15:00Z', '12.000', '40', '11.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:25:00Z', '2026-06-07T07:15:00Z', '12.000', '55', '12.000', '1', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-07T08:40:00Z', '2026-06-07T07:15:00Z', '16.000', '70', 'null', '0', 'false', 'true', '11', 'Sunday')",
+            "('T1', 'TB1', '2026-06-08T06:10:00Z', '2026-06-07T07:45:00Z', '24.000', '1330', 'null', '0', 'false', 'true', '9', 'Monday')",
+            "('T2', 'TB2', '2026-06-07T08:10:00Z', '2026-06-07T07:45:00Z', '7.000', '10', '8.750', '4', 'true', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:25:00Z', '2026-06-07T07:45:00Z', '7.000', '25', '9.000', '3', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-07T08:40:00Z', '2026-06-07T07:45:00Z', '7.000', '40', '9.000', '2', 'false', 'true', '11', 'Sunday')",
+            "('T2', 'TB2', '2026-06-08T06:10:00Z', '2026-06-07T07:45:00Z', '7.000', '1330', 'null', '0', 'false', 'true', '9', 'Monday')"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

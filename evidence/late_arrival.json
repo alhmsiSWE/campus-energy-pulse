@@ -1,0 +1,25 @@
+{
+  "batch_id": "demo_late_001",
+  "readings": 12,
+  "interval_local_dates": [
+    "2026-06-08"
+  ],
+  "arrival_local_date": "2026-06-10",
+  "coverage": {
+    "B02 2026-06-08": {
+      "before": {
+        "accepted": 84,
+        "coverage_pct": "87.500",
+        "total_kwh": "1003.450"
+      },
+      "after": {
+        "accepted": 96,
+        "coverage_pct": "100.000",
+        "total_kwh": "1092.570"
+      }
+    }
+  },
+  "arrival_day_rows_unchanged": {
+    "B02 2026-06-10": true
+  }
+}

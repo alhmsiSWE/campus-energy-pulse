@@ -1,0 +1,58 @@
+{
+  "project": "campus-energy-pulse",
+  "run_at_utc": "2026-12-01T17:37:51Z",
+  "git_commit": "a04516824a1a3c2cc7db3a8dcf8774ca36bb3991",
+  "git_dirty": true,
+  "python": "3.12.13",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.35",
+  "spark": "3.5.8",
+  "packages": {
+    "pyspark": "3.5.8",
+    "delta-spark": "3.3.3",
+    "matplotlib": "3.10.0",
+    "pytest": "8.3.4"
+  },
+  "datasets": {
+    "demo": {
+      "folder": "/content/campus-energy-pulse/data/demo",
+      "sha256": "c8d0fe191a2090f9c5ab84c9f7287735b1e31f6bd60a9fe82cb892fab01b7567",
+      "batches": 59,
+      "local_dates": [
+        "2026-06-07",
+        "2026-06-08",
+        "2026-06-09",
+        "2026-06-10",
+        "2026-06-11",
+        "2026-06-12",
+        "2026-06-13"
+      ]
+    },
+    "sample": {
+      "folder": "/content/campus-energy-pulse/data/sample",
+      "sha256": "b282098746a5ec2d706cfe68a45581816f97d176428e73c502909ba5bea70f2b",
+      "batches": 4,
+      "local_dates": [
+        "2026-06-07",
+        "2026-06-08"
+      ]
+    }
+  },
+  "demo_batches": 59,
+  "totals": {
+    "events_received": 1962,
+    "duplicate_events": 37,
+    "duplicate_readings": 1,
+    "rejected_quarantined": 8,
+    "conflicts_logged": 1,
+    "new_readings": 1911,
+    "corrected_readings": 3,
+    "stale_revisions_ignored": 1,
+    "late_readings": 15
+  },
+  "acceptance_passed": true,
+  "crosscheck": {
+    "gold_identical": true,
+    "features_identical": true,
+    "batch_reports_identical": true
+  }
+}
