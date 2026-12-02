@@ -1,8 +1,8 @@
 # Campus Energy Pulse · نبض الحرم
 
 **Owner:** Fahad Alanazi — [@alhmsiSWE](https://github.com/alhmsiSWE)
-**Context:** optional enrichment challenge of *SDA-DSC-214 Modern Data Engineering for AI Systems* (SDAIA Academy [@SDAIAAcademy] × King
-Saud University). Not part of the course grade; kept in its own repository.
+**Context:** optional enrichment challenge of *SDA-DSC-214 Modern Data Engineering for AI Systems* [@SDAIAAcademy] × King
+Saud University. Not part of the course grade; kept in its own repository.
 
 ## The problem
 
